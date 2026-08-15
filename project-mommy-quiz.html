@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Mommy — Arena Belajar Kelas 11</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root{
+  --bg: #2B2F38;
+  --bg-elev: #333947;
+  --surface: #3C4352;
+  --surface-hi: #454D5E;
+  --border: #4E5567;
+  --text: #F2F4F8;
+  --text-dim: #A7AFC0;
+  --text-faint: #7B8296;
+  --orange: #FF7A29;
+  --gold: #FFC145;
+  --green: #3ED98B;
+  --red: #FF5C5C;
+  --blue: #4EA1FF;
+  --bronze: #C97A4A;
+  --silver: #B9C2CE;
+  --diamond: #7FE8E0;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 26px),
+    radial-gradient(1200px 600px at 15% -10%, rgba(255,122,41,0.10), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(78,161,255,0.08), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+}
+#app{max-width:900px;margin:0 auto;padding:20px 16px 60px;}
+
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+.hero{
+  text-align:center;
+  padding:28px 16px 20px;
+  position:relative;
+}
+.hero-badges{display:flex;justify-content:center;gap:10px;font-size:26px;margin-bottom:6px;opacity:0.9;}
+.hero h1{
+  font-size:52px;
+  margin:0;
+  line-height:0.95;
+  background:linear-gradient(90deg, var(--orange), var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--text-dim);margin:8px 0 0;font-size:14px;}
+
+.scoreboard{
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+}
+.scoreboard .sb-block{text-align:center;flex:1;}
+.sb-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px;}
+.sb-value{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:var(--gold);}
+.sb-divider{width:1px;align-self:stretch;background:var(--border);}
+.day-track{height:6px;border-radius:4px;background:var(--surface);overflow:hidden;margin-top:6px;}
+.day-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));}
+
+.section-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-faint);margin:24px 4px 12px;
+}
+.section-title::after{content:"";flex:1;height:1px;background:var(--border);}
+
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+.subject-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  cursor:pointer;
+  text-align:left;
+  transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  position:relative;
+  overflow:hidden;
+}
+.subject-card:hover{background:var(--surface-hi);border-color:var(--orange);transform:translateY(-2px);}
+.subject-card:active{transform:translateY(0);}
+.subject-icon{font-size:30px;display:block;margin-bottom:8px;}
+.subject-name{font-weight:700;font-size:15px;margin-bottom:2px;}
+.subject-tag{font-size:11px;color:var(--text-faint);margin-bottom:12px;}
+.dot-row{display:flex;gap:5px;margin-bottom:8px;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.dot.filled{background:var(--green);}
+.subject-progress-text{font-size:11px;color:var(--text-dim);}
+
+.btn{
+  font-family:'Inter',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  border:none;
+  border-radius:10px;
+  padding:12px 18px;
+  cursor:pointer;
+  background:var(--surface-hi);
+  color:var(--text);
+  transition:transform .1s ease, filter .1s ease;
+}
+.btn:hover{filter:brightness(1.12);}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(90deg,var(--orange),var(--gold));color:#2b1c08;}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-dim);}
+.btn-block{width:100%;}
+
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.back-btn{
+  background:var(--surface);border:1px solid var(--border);color:var(--text-dim);
+  border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:600;
+}
+.back-btn:hover{color:var(--text);border-color:var(--orange);}
+.topbar-title{flex:1;}
+.topbar-title h2{margin:0;font-size:26px;}
+.topbar-title span{font-size:12px;color:var(--text-faint);}
+
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.level-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:4px solid var(--lvl-color, var(--orange));
+  border-radius:var(--radius);
+  padding:16px;
+  cursor:pointer;
+  transition:transform .12s ease, background .12s ease;
+}
+.level-card:hover{background:var(--surface-hi);transform:translateY(-2px);}
+.level-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.level-badge{font-size:22px;}
+.level-league{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;}
+.level-name{font-weight:800;font-size:18px;margin:2px 0 10px;}
+.level-bar-track{height:6px;border-radius:4px;background:var(--bg-elev);overflow:hidden;margin-bottom:6px;}
+.level-bar-fill{height:100%;background:var(--lvl-color, var(--orange));}
+.level-stats{font-size:12px;color:var(--text-dim);display:flex;justify-content:space-between;}
+
+.quiz-header{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:16px;
+}
+.quiz-header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.quiz-tag{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;}
+.quiz-live{display:flex;gap:14px;align-items:center;}
+.quiz-score{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:15px;}
+.quiz-streak{font-size:13px;font-weight:700;color:var(--orange);}
+.progress-track{height:8px;border-radius:5px;background:var(--surface);overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .25s ease;}
+
+.q-badge{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  background:var(--surface-hi);color:var(--text-dim);padding:5px 10px;border-radius:20px;margin-bottom:12px;
+}
+.q-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.q-text{font-size:18px;font-weight:600;line-height:1.5;margin:0 0 18px;white-space:pre-wrap;}
+.q-text.code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--bg-elev);padding:12px;border-radius:8px;}
+
+.opt-list{display:flex;flex-direction:column;gap:10px;}
+.opt-btn{
+  text-align:left;
+  background:var(--bg-elev);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:13px 14px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  transition:border-color .1s ease, background .1s ease;
+}
+.opt-btn:hover:not(.locked){border-color:var(--orange);background:var(--surface-hi);}
+.opt-letter{
+  width:24px;height:24px;border-radius:6px;background:var(--surface-hi);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.opt-btn.correct{border-color:var(--green);background:rgba(62,217,139,0.12);}
+.opt-btn.correct .opt-letter{background:var(--green);color:#0d2b1a;}
+.opt-btn.wrong{border-color:var(--red);background:rgba(255,92,92,0.12);}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#3a0d0d;}
+
+.feedback-box{
+  margin-top:16px;padding:14px 16px;border-radius:10px;font-size:13px;line-height:1.6;
+  border:1px solid var(--border);background:var(--bg-elev);color:var(--text-dim);
+}
+.feedback-box.correct{border-color:var(--green);}
+.feedback-box.wrong{border-color:var(--red);}
+.feedback-title{font-weight:800;font-size:14px;margin-bottom:4px;display:block;}
+.feedback-title.correct{color:var(--green);}
+.feedback-title.wrong{color:var(--red);}
+
+.result-wrap{text-align:center;padding:20px 10px;}
+.result-medal{font-size:64px;margin-bottom:6px;}
+.result-score{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--gold);}
+.result-sub{color:var(--text-dim);font-size:14px;margin-bottom:20px;}
+.result-msg{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;font-size:14px;color:var(--text-dim);}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+
+.lock-wrap{text-align:center;padding:40px 16px;}
+.lock-icon{font-size:56px;margin-bottom:10px;}
+
+.footer-note{text-align:center;color:var(--text-faint);font-size:11px;margin-top:32px;}
+.footer-note button{
+  background:none;border:none;color:var(--text-faint);text-decoration:underline;cursor:pointer;font-size:11px;
+}
+
+@media(max-width:520px){
+  .hero h1{font-size:38px;}
+  .scoreboard{flex-wrap:wrap;}
+  .sb-divider{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="app"><p style="text-align:center;padding:60px 0;color:#A7AFC0;">Menyiapkan arena...</p></div>
+
+<script>
+const QUESTIONS = {
+  matematika: {
+    mudah: [
+      {q:"Diketahui barisan aritmatika: 2, 5, 8, 11, .... Suku ke-10 dari barisan tersebut adalah?", options:["26","27","29","32"], answer:2, explain:"Beda (b) = 3, suku pertama a = 2. Un = a+(n-1)b = 2+9(3) = 29."},
+      {q:"Median dari data: 4, 7, 9, 12, 15 adalah?", options:["7","9","10","12"], answer:1, explain:"Data sudah terurut, nilai tengah dari 5 data adalah data ke-3, yaitu 9."}
+    ],
+    sedang: [
+      {q:"Jumlah 15 suku pertama deret aritmatika dengan suku pertama 3 dan beda 4 adalah?", options:["405","435","465","495"], answer:2, explain:"S15 = 15/2 (2(3)+14(4)) = 15/2 (6+56) = 15/2 (62) = 465."},
+      {q:"Rata-rata nilai 40 siswa adalah 75. Setelah 10 siswa dengan rata-rata 60 dikeluarkan dari data, rata-rata sisanya menjadi?", options:["76","78","80","82"], answer:2, explain:"Total awal = 40x75=3000. Total 10 siswa=600. Sisa 30 siswa: (3000-600)/30 = 80."}
+    ],
+    sulit: [
+      {q:"Nilai x yang memenuhi persamaan 2log(x) + 2log(x-2) = 3 adalah?", options:["2","3","4","6"], answer:2, explain:"Syarat x>2. log2[x(x-2)]=3 -> x(x-2)=8 -> x^2-2x-8=0 -> (x-4)(x+2)=0 -> x=4 (memenuhi syarat)."},
+      {q:"Deret geometri tak hingga memiliki jumlah 8 dengan rasio 1/2. Suku pertama deret tersebut adalah?", options:["2","3","4","5"], answer:2, explain:"S(tak hingga) = a/(1-r) -> 8 = a/(1-0.5) -> a = 8 x 0.5 = 4."}
+    ],
+    advance: [
+      {q:"[OSN] Jika a, b, c bilangan real positif dengan a+b+c=6, nilai maksimum dari ab+bc+ca adalah?", options:["9","10","12","18"], answer:2, explain:"Maksimum ab+bc+ca untuk jumlah tetap dicapai saat a=b=c=2, sehingga ab+bc+ca = 3(2x2)=12."},
+      {q:"[OSN] Banyaknya bilangan asli n dengan 1<=n<=100 sehingga n^2+n+1 habis dibagi 3 adalah?", options:["32","33","34","35"], answer:2, explain:"n^2+n+1 habis dibagi 3 jika n = 1 (mod 3). Bilangan 1 s.d. 100 yang memenuhi: 1,4,...,100, sebanyak 34 bilangan."}
+    ]
+  },
+  fisika: {
+    mudah:[
+      {q:"Sebuah benda bermassa 2 kg bergerak dengan kecepatan 4 m/s. Energi kinetik benda tersebut adalah?", options:["8 J","12 J","16 J","32 J"], answer:2, explain:"Ek = 1/2 m v^2 = 1/2 (2)(4^2) = 16 Joule."},
+      {q:"Satuan usaha (kerja) dalam Sistem Internasional (SI) adalah?", options:["Watt","Newton","Joule","Pascal"], answer:2, explain:"Usaha memiliki satuan Joule (J), hasil kali gaya (Newton) dan perpindahan (meter)."}
+    ],
+    sedang:[
+      {q:"Sebuah bola dijatuhkan bebas dari ketinggian 5 m (g=10 m/s^2). Kecepatan bola saat menyentuh tanah adalah?", options:["5 m/s","10 m/s","15 m/s","20 m/s"], answer:1, explain:"v = akar(2gh) = akar(2x10x5) = akar(100) = 10 m/s."},
+      {q:"Pada tumbukan tidak lenting sama sekali, besaran yang TIDAK kekal adalah?", options:["Momentum","Massa","Energi kinetik","Energi total"], answer:2, explain:"Momentum tetap kekal, namun sebagian energi kinetik berubah menjadi kalor/bunyi/deformasi sehingga energi kinetik tidak kekal."}
+    ],
+    sulit:[
+      {q:"Sebuah pegas dengan konstanta k=200 N/m ditarik dengan gaya 10 N. Pertambahan panjang pegas tersebut adalah?", options:["2 cm","5 cm","10 cm","20 cm"], answer:1, explain:"x = F/k = 10/200 = 0,05 m = 5 cm."},
+      {q:"Air mengalir dalam pipa yang penampangnya menyempit dari 4 cm^2 menjadi 2 cm^2 dengan kecepatan awal 3 m/s. Kecepatan air setelah penyempitan adalah?", options:["3 m/s","4,5 m/s","6 m/s","9 m/s"], answer:2, explain:"Asas kontinuitas: A1v1=A2v2 -> v2 = (4x3)/2 = 6 m/s."}
+    ],
+    advance:[
+      {q:"[OSN] Gas ideal dalam ruang tertutup pada tekanan tetap dipanaskan dari 300K menjadi 600K. Jika volume awal 2 L, volume akhirnya adalah?", options:["1 L","2 L","4 L","8 L"], answer:2, explain:"Hukum Gay-Lussac (tekanan tetap): V1/T1=V2/T2 -> V2 = 2 x (600/300) = 4 L."},
+      {q:"[OSN] Syarat minimum tinggi h (dari dasar loop) agar sebuah benda dapat melewati loop vertikal licin berjari-jari r tanpa terlepas adalah?", options:["h = r","h = 1,5r","h = 2r","h = 2,5r"], answer:3, explain:"Syarat klasik agar gaya sentripetal di puncak loop terpenuhi adalah h minimum = 5r/2 = 2,5r."}
+    ]
+  },
+  kimia: {
+    mudah:[
+      {q:"Jika [H+] suatu larutan adalah 10^-3 M, maka pH larutan tersebut adalah?", options:["1","3","7","11"], answer:1, explain:"pH = -log[H+] = -log(10^-3) = 3."},
+      {q:"Reaksi yang melepaskan kalor ke lingkungan disebut reaksi?", options:["Endoterm","Eksoterm","Isoterm","Adiabatik"], answer:1, explain:"Reaksi eksoterm melepaskan kalor, ditandai dengan delta H bernilai negatif."}
+    ],
+    sedang:[
+      {q:"Menurut aturan van't Hoff, setiap kenaikan suhu 10 derajat C laju reaksi menjadi 2 kali lebih cepat. Jika suhu naik 30 derajat C, laju reaksi menjadi berapa kali semula?", options:["2 kali","4 kali","6 kali","8 kali"], answer:3, explain:"Kenaikan 30 derajat C = 3 x 10 derajat C, sehingga laju menjadi 2^3 = 8 kali lebih cepat."},
+      {q:"Campuran CH3COOH dan CH3COONa dalam larutan akan membentuk larutan?", options:["Penyangga asam","Penyangga basa","Garam netral","Asam kuat"], answer:0, explain:"Campuran asam lemah (CH3COOH) dan basa konjugasinya (CH3COONa) membentuk larutan penyangga (buffer) asam."}
+    ],
+    sulit:[
+      {q:"Diketahui Ka CH3COOH = 1,8 x 10^-5. Larutan penyangga dari CH3COOH dan CH3COONa dengan konsentrasi sama (1:1) memiliki pH sebesar?", options:["3,26","4,74","5,00","6,74"], answer:1, explain:"Untuk buffer 1:1, pH = pKa = -log(1,8x10^-5) kira-kira 4,74."},
+      {q:"Pada kesetimbangan N2(g) + 3H2(g) <-> 2NH3(g), jika volume ruang diperkecil (tekanan dinaikkan), kesetimbangan akan bergeser ke arah?", options:["Kiri (reaktan)","Kanan (produk)","Tidak bergeser","Tidak dapat ditentukan"], answer:1, explain:"Memperkecil volume menggeser kesetimbangan ke arah jumlah mol gas lebih sedikit, yaitu ke kanan (2 mol NH3 lebih sedikit dari 4 mol N2+H2)."}
+    ],
+    advance:[
+      {q:"[OSN] Dicampurkan 100 mL NH4OH 0,2 M (Kb=1,8x10^-5) dengan 100 mL NH4Cl 0,2 M. pH larutan penyangga yang terbentuk adalah?", options:["4,74","8,00","9,26","10,52"], answer:2, explain:"pOH = pKb = -log(1,8x10^-5) kira-kira 4,74, sehingga pH = 14 - 4,74 = 9,26."},
+      {q:"[OSN] Diketahui Ksp AgCl = 1,6 x 10^-10. Kelarutan (s) AgCl dalam air murni adalah?", options:["1,26 x 10^-5 M","4,0 x 10^-5 M","1,6 x 10^-10 M","8,0 x 10^-6 M"], answer:0, explain:"Ksp = s^2, maka s = akar(Ksp) = akar(1,6x10^-10) kira-kira 1,26 x 10^-5 M."}
+    ]
+  },
+  biologi: {
+    mudah:[
+      {q:"Organ yang berfungsi memompa darah ke seluruh tubuh adalah?", options:["Paru-paru","Jantung","Hati","Ginjal"], answer:1, explain:"Jantung berfungsi sebagai pompa yang mengalirkan darah ke seluruh tubuh melalui pembuluh darah."},
+      {q:"Sel darah yang berfungsi mengangkut oksigen adalah?", options:["Leukosit","Trombosit","Eritrosit","Plasma darah"], answer:2, explain:"Eritrosit (sel darah merah) mengandung hemoglobin yang mengikat dan mengangkut oksigen."}
+    ],
+    sedang:[
+      {q:"Hormon yang berfungsi menurunkan kadar gula darah dan dihasilkan oleh pankreas adalah?", options:["Glukagon","Insulin","Adrenalin","Tiroksin"], answer:1, explain:"Insulin dihasilkan sel beta pankreas dan berfungsi menurunkan kadar gula darah dengan memasukkan glukosa ke sel."},
+      {q:"Pertukaran oksigen dan karbon dioksida pada sistem pernapasan manusia terjadi di?", options:["Trakea","Bronkus","Alveolus","Laring"], answer:2, explain:"Alveolus adalah kantung udara kecil di paru-paru tempat terjadinya difusi gas O2 dan CO2."}
+    ],
+    sulit:[
+      {q:"Urutan jalannya impuls pada gerak refleks yang benar adalah?", options:["Reseptor - saraf motorik - sumsum tulang belakang - saraf sensorik - efektor","Reseptor - saraf sensorik - sumsum tulang belakang - saraf motorik - efektor","Efektor - saraf sensorik - otak - saraf motorik - reseptor","Reseptor - otak - saraf motorik - efektor"], answer:1, explain:"Pada gerak refleks, impuls bergerak: reseptor - saraf sensorik - sumsum tulang belakang - saraf motorik - efektor, tanpa melalui otak."},
+      {q:"Darah dari bilik (ventrikel) kanan jantung menuju paru-paru melalui pembuluh?", options:["Vena pulmonalis","Arteri pulmonalis","Aorta","Vena kava"], answer:1, explain:"Arteri pulmonalis membawa darah kaya CO2 dari ventrikel kanan menuju paru-paru untuk pertukaran gas."}
+    ],
+    advance:[
+      {q:"[OSN] Pada penderita Diabetes Mellitus tipe 1, penyebab utamanya adalah?", options:["Resistensi sel tubuh terhadap insulin","Kerusakan sel beta pankreas sehingga insulin tidak diproduksi","Kelebihan produksi glukagon","Gangguan penyerapan glukosa di usus"], answer:1, explain:"DM tipe 1 disebabkan kerusakan autoimun pada sel beta pankreas sehingga insulin tidak/sangat sedikit diproduksi."},
+      {q:"[OSN] Mekanisme umpan balik negatif pada regulasi hormon tiroid terjadi ketika?", options:["Kadar T3/T4 tinggi memicu hipofisis meningkatkan sekresi TSH","Kadar T3/T4 tinggi menekan hipofisis sehingga sekresi TSH menurun","TSH tidak memengaruhi kelenjar tiroid","Kadar TSH rendah selalu meningkatkan T3/T4"], answer:1, explain:"Pada umpan balik negatif, kadar hormon tiroid (T3/T4) yang tinggi akan menghambat sekresi TSH dari hipofisis, menjaga kadar hormon tetap seimbang."}
+    ]
+  },
+  bindo: {
+    mudah:[
+      {q:"Sinonim dari kata 'gigih' adalah?", options:["Malas","Tekun","Ceroboh","Ragu"], answer:1, explain:"'Gigih' bermakna tetap teguh/tidak mudah menyerah, sinonimnya adalah 'tekun'."},
+      {q:"Kata yang tepat untuk melengkapi kalimat 'Ia bekerja dengan ... agar tugasnya cepat selesai.' adalah?", options:["Tekun","Ketekunan","Menekuni","Tekunan"], answer:0, explain:"Kata 'tekun' (kata sifat) tepat digunakan setelah kata depan 'dengan' dalam kalimat tersebut."}
+    ],
+    sedang:[
+      {q:"Teks yang bertujuan meyakinkan pembaca dengan argumen dan data pendukung disebut teks?", options:["Narasi","Deskripsi","Argumentasi","Eksplanasi"], answer:2, explain:"Teks argumentasi bertujuan meyakinkan pembaca melalui pendapat yang didukung data dan alasan logis."},
+      {q:"Majas yang membandingkan dua hal secara langsung menggunakan kata 'bagai' atau 'seperti' disebut?", options:["Metafora","Personifikasi","Simile","Hiperbola"], answer:2, explain:"Simile (perumpamaan) membandingkan dua hal secara eksplisit dengan kata pembanding seperti 'bagai' atau 'seperti'."}
+    ],
+    sulit:[
+      {q:"Struktur teks eksposisi yang tepat secara berurutan adalah?", options:["Orientasi - komplikasi - resolusi","Tesis - argumentasi - penegasan ulang","Pembuka - isi - penutup","Abstrak - orientasi - krisis"], answer:1, explain:"Teks eksposisi tersusun atas tesis (pernyataan pendapat), argumentasi (alasan pendukung), dan penegasan ulang pendapat."},
+      {q:"Unsur intrinsik cerpen yang menunjukkan posisi pengarang dalam bercerita (misalnya sebagai 'aku' atau 'dia') disebut?", options:["Alur","Latar","Sudut pandang","Amanat"], answer:2, explain:"Sudut pandang (point of view) adalah cara pengarang menempatkan dirinya dalam menyampaikan cerita."}
+    ],
+    advance:[
+      {q:"[Olimpiade Bahasa] Kalimat 'Meskipun hujan deras, ia tetap berangkat ke sekolah karena tidak ingin ketinggalan ujian.' termasuk jenis kalimat majemuk?", options:["Setara","Rapatan","Bertingkat","Campuran"], answer:2, explain:"Kalimat tersebut memiliki dua konjungsi subordinatif ('meskipun' dan 'karena') yang menghubungkan anak kalimat dengan induk kalimat, ciri kalimat majemuk bertingkat."},
+      {q:"[Olimpiade Bahasa] Ciri kebahasaan teks editorial yang menonjolkan sikap penulis secara tidak langsung terhadap suatu isu disebut?", options:["Kalimat fakta","Kalimat opini","Kalimat imperatif","Kalimat tanya retoris semata"], answer:1, explain:"Teks editorial banyak memuat kalimat opini yang menunjukkan sikap/pandangan penulis terhadap suatu isu, meski disampaikan secara halus."}
+    ]
+  },
+  binggris: {
+    mudah:[
+      {q:"Choose the correct verb: 'She ___ to school every day.'", options:["go","goes","going","gone"], answer:1, explain:"Subject 'She' (third person singular) in Simple Present Tense requires verb+s: 'goes'."},
+      {q:"The synonym of the word 'happy' is?", options:["Sad","Angry","Glad","Tired"], answer:2, explain:"'Glad' has a similar meaning to 'happy', both express positive feelings."}
+    ],
+    sedang:[
+      {q:"Change into passive voice: 'They clean the room every day.'", options:["The room cleans every day.","The room is cleaned every day.","The room was cleaned every day.","The room has cleaned every day."], answer:1, explain:"Simple Present passive: Subject + is/am/are + V3. 'The room is cleaned every day.'"},
+      {q:"Complete the conditional sentence: 'If it rains, I ___ stay home.'", options:["will","would","was","were"], answer:0, explain:"First conditional (real future condition) uses 'will' in the main clause: 'If it rains, I will stay home.'"}
+    ],
+    sulit:[
+      {q:"Complete the second conditional sentence: 'If I ___ rich, I would travel the world.'", options:["am","was","were","will be"], answer:2, explain:"Second conditional (imaginary present) uses past subjunctive 'were' for all subjects: 'If I were rich...'"},
+      {q:"A text that explains the process of how or why something happens (e.g., how rain forms) is called?", options:["Narrative text","Explanation text","Descriptive text","Recount text"], answer:1, explain:"Explanation text describes the process of how or why a phenomenon occurs, often in a logical sequence."}
+    ],
+    advance:[
+      {q:"[Olympiad] Choose the correct reported speech for: He said, 'I am studying now.'", options:["He said that he is studying now.","He said that he was studying then.","He said that he studies now.","He said I am studying now."], answer:1, explain:"In reported speech, present continuous shifts to past continuous, and 'now' shifts to 'then': 'He said that he was studying then.'"},
+      {q:"[Olympiad] Choose the grammatically correct sentence with inversion:", options:["Not only she won the race, but also broke the record.","Not only did she win the race, but she also broke the record.","She not only won the race, but also she broke the record.","Did she not only win the race, she also broke the record."], answer:1, explain:"Negative inversion with 'Not only' requires auxiliary-subject inversion: 'Not only did she win the race, but she also broke the record.'"}
+    ]
+  },
+  pai: {
+    mudah:[
+      {q:"Rukun Islam yang kedua adalah?", options:["Puasa","Zakat","Shalat","Haji"], answer:2, explain:"Urutan rukun Islam: syahadat, shalat, zakat, puasa, haji. Shalat adalah rukun kedua."},
+      {q:"Kitab suci umat Islam adalah?", options:["Taurat","Zabur","Injil","Al-Qur'an"], answer:3, explain:"Al-Qur'an adalah kitab suci yang diturunkan kepada Nabi Muhammad SAW sebagai pedoman hidup umat Islam."}
+    ],
+    sedang:[
+      {q:"Hukum melaksanakan shalat lima waktu bagi setiap muslim yang telah baligh dan berakal adalah?", options:["Sunnah muakkad","Fardhu kifayah","Fardhu 'ain","Mubah"], answer:2, explain:"Shalat lima waktu hukumnya fardhu 'ain, yaitu wajib bagi setiap individu muslim yang memenuhi syarat."},
+      {q:"Zakat yang wajib dikeluarkan menjelang Idul Fitri disebut?", options:["Zakat maal","Zakat fitrah","Zakat profesi","Zakat emas"], answer:1, explain:"Zakat fitrah wajib dikeluarkan setiap muslim menjelang Idul Fitri berupa makanan pokok."}
+    ],
+    sulit:[
+      {q:"Dalam fiqih muamalah, jual beli yang mengandung unsur ketidakjelasan atau spekulasi tinggi disebut?", options:["Riba","Gharar","Maisir","Ihtikar"], answer:1, explain:"Gharar adalah transaksi yang mengandung ketidakjelasan objek/hasil sehingga dilarang dalam syariat."},
+      {q:"Perbedaan mendasar antara riba dan keuntungan jual beli yang halal menurut syariat terletak pada?", options:["Besarnya keuntungan yang diperoleh","Adanya tambahan yang disepakati kedua pihak secara adil vs tambahan sepihak tanpa imbalan setara","Jenis barang yang diperjualbelikan","Waktu transaksi dilakukan"], answer:1, explain:"Riba adalah tambahan yang dipersyaratkan sepihak tanpa imbangan yang adil, sedangkan keuntungan jual beli sah muncul dari akad yang disepakati bersama dengan risiko dan usaha yang jelas."}
+    ],
+    advance:[
+      {q:"[Olimpiade PAI] Konsep 'maqashid syariah' (tujuan hukum Islam) menjaga lima hal pokok (al-kulliyyat al-khams), yaitu agama, jiwa, akal, keturunan, dan?", options:["Harta","Kehormatan","Kekuasaan","Ilmu"], answer:0, explain:"Lima hal pokok yang dijaga dalam maqashid syariah adalah agama (hifz ad-din), jiwa, akal, keturunan (nasab), dan harta (hifz al-mal)."},
+      {q:"[Olimpiade PAI] Masa keemasan (golden age) ilmu pengetahuan Islam, ditandai berdirinya Baitul Hikmah, terjadi pada masa Dinasti?", options:["Umayyah","Abbasiyah","Utsmaniyah","Fatimiyah"], answer:1, explain:"Baitul Hikmah dan puncak kejayaan ilmu pengetahuan Islam berkembang pesat pada masa Dinasti Abbasiyah, khususnya era Harun Ar-Rasyid dan Al-Ma'mun."}
+    ]
+  },
+  informatika: {
+    mudah:[
+      {q:"Struktur kontrol pemrograman yang digunakan untuk mengulang instruksi beberapa kali disebut?", options:["Percabangan","Perulangan (loop)","Fungsi","Variabel"], answer:1, explain:"Perulangan (loop) seperti 'for' dan 'while' digunakan untuk mengeksekusi blok kode berulang kali."},
+      {q:"Pada flowchart, simbol berbentuk belah ketupat digunakan untuk menunjukkan?", options:["Proses","Input/Output","Keputusan (decision)","Terminator"], answer:2, explain:"Simbol belah ketupat pada flowchart merepresentasikan titik keputusan/percabangan (if-else)."}
+    ],
+    sedang:[
+      {q:"Tipe data yang digunakan untuk menyimpan nilai benar (True) atau salah (False) disebut?", options:["Integer","String","Boolean","Float"], answer:2, explain:"Boolean adalah tipe data yang hanya memiliki dua nilai: True atau False."},
+      {q:"Apa output dari kode Python berikut?\nfor i in range(3):\n    print(i)", options:["1 2 3","0 1 2","0 1 2 3","3 2 1"], answer:1, explain:"range(3) menghasilkan urutan 0,1,2 sehingga output berupa 0, 1, 2 (masing-masing di baris baru)."}
+    ],
+    sulit:[
+      {q:"Kompleksitas waktu (Big-O) dari algoritma pencarian biner (binary search) pada data terurut adalah?", options:["O(n)","O(n^2)","O(log n)","O(1)"], answer:2, explain:"Binary search membagi dua ruang pencarian di setiap langkah, sehingga kompleksitasnya O(log n)."},
+      {q:"Struktur data yang bekerja dengan prinsip Last In First Out (LIFO) adalah?", options:["Queue","Stack","Linked List","Array"], answer:1, explain:"Stack menerapkan prinsip LIFO: elemen yang terakhir dimasukkan adalah elemen pertama yang dikeluarkan."}
+    ],
+    advance:[
+      {q:"[Olimpiade Informatika] Algoritma pengurutan berbasis divide and conquer yang memiliki kompleksitas O(n log n) baik pada kasus terbaik maupun terburuk adalah?", options:["Bubble sort","Quick sort","Merge sort","Insertion sort"], answer:2, explain:"Merge sort selalu memiliki kompleksitas O(n log n) di setiap kasus, karena selalu membagi data menjadi dua bagian sama besar. Quick sort worst-case bisa O(n^2)."},
+      {q:"[Olimpiade Informatika] Kompleksitas waktu dari algoritma rekursif naif fibonacci f(n) = f(n-1) + f(n-2) tanpa memoization adalah?", options:["O(n)","O(n log n)","O(n^2)","O(2^n)"], answer:3, explain:"Tanpa memoization, rekursi fibonacci menghitung ulang banyak sub-masalah yang sama sehingga jumlah pemanggilan fungsi tumbuh secara eksponensial, O(2^n)."}
+    ]
+  }
+};
+
+const SUBJECTS = [
+  {id:'matematika', name:'Matematika', icon:'\uD83D\uDCD0', tag:'Wajib'},
+  {id:'fisika', name:'Fisika', icon:'\u269B\uFE0F', tag:'Wajib'},
+  {id:'kimia', name:'Kimia', icon:'\uD83E\uDDEA', tag:'Wajib'},
+  {id:'biologi', name:'Biologi', icon:'\uD83E\uDDEC', tag:'Wajib'},
+  {id:'bindo', name:'Bahasa Indonesia', icon:'\uD83D\uDCD6', tag:'Wajib'},
+  {id:'binggris', name:'Bahasa Inggris', icon:'\uD83C\uDF0D', tag:'Wajib'},
+  {id:'pai', name:'Pendidikan Agama Islam', icon:'\uD83D\uDD4C', tag:'Wajib'},
+  {id:'informatika', name:'Informatika', icon:'\uD83D\uDCBB', tag:'Peminatan'}
+];
+
+const LEVELS = [
+  {id:'mudah', label:'Mudah', league:'Liga Amatir', color:'var(--bronze)', badge:'\u26BD'},
+  {id:'sedang', label:'Sedang', league:'Liga Nasional', color:'var(--silver)', badge:'\uD83C\uDFC0'},
+  {id:'sulit', label:'Sulit', league:'Liga Champions', color:'var(--gold)', badge:'\uD83C\uDFC6'},
+  {id:'advance', label:'Advance', league:'Liga Olimpiade', color:'var(--diamond)', badge:'\uD83D\uDC8E'}
+];
+
+let progress = {};
+let startDate = null;
+let state = { screen:'home', currentSubject:null, quiz:null };
+
+async function loadStartDate(){
+  try{
+    const res = await window.storage.get('start-date-v1');
+    startDate = res.value;
+  }catch(e){
+    const now = new Date().toISOString();
+    try{ await window.storage.set('start-date-v1', now); }catch(e2){}
+    startDate = now;
+  }
+}
+async function loadProgress(){
+  try{
+    const res = await window.storage.get('progress-v1');
+    progress = JSON.parse(res.value) || {};
+  }catch(e){
+    progress = {};
+  }
+}
+async function saveProgress(){
+  try{ await window.storage.set('progress-v1', JSON.stringify(progress)); }catch(e){ console.error('gagal menyimpan progres', e); }
+}
+async function resetAll(){
+  progress = {};
+  const now = new Date().toISOString();
+  startDate = now;
+  try{
+    await window.storage.set('progress-v1', JSON.stringify(progress));
+    await window.storage.set('start-date-v1', now);
+  }catch(e){ console.error(e); }
+  state = { screen:'home', currentSubject:null, quiz:null };
+  render();
+}
+
+function getSeasonInfo(){
+  const start = new Date(startDate);
+  const now = new Date();
+  const diffDays = Math.floor((now - start) / (1000*60*60*24)) + 1;
+  const dayCurrent = Math.min(Math.max(diffDays,1), 30);
+  const daysLeft = Math.max(30 - diffDays, 0);
+  const expired = diffDays > 30;
+  return {dayCurrent, daysLeft, expired};
+}
+
+function getLevelProgress(subjectId, levelId){
+  const total = QUESTIONS[subjectId][levelId].length;
+  const s = progress[subjectId] && progress[subjectId][levelId];
+  if(!s) return {answered:0,total,score:0,done:false};
+  return {answered:s.answered||0,total,score:s.score||0,done:!!s.done};
+}
+
+function getSubjectSummary(subjectId){
+  let done=0, scoreSum=0, totalSum=0;
+  LEVELS.forEach(lv=>{
+    const lp = getLevelProgress(subjectId, lv.id);
+    if(lp.done) done++;
+    scoreSum += lp.score;
+    totalSum += lp.total;
+  });
+  return {done, scoreSum, totalSum};
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderScoreboard(){
+  const s = getSeasonInfo();
+  const pct = Math.round((s.dayCurrent/30)*100);
+  let totalScore=0, totalQ=0;
+  SUBJECTS.forEach(sub=>{ const sm = getSubjectSummary(sub.id); totalScore+=sm.scoreSum; totalQ+=sm.totalSum; });
+  return `
+  <div class="scoreboard">
+    <div class="sb-block">
+      <div class="sb-label">Musim</div>
+      <div class="sb-value mono">Hari ${s.dayCurrent}/30</div>
+      <div class="day-track"><div class="day-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-block">
+      <div class="sb-label">Sisa Waktu</div>
+      <div class="sb-value mono">${s.daysLeft} hari</div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-block">
+      <div class="sb-label">Total Skor</div>
+      <div class="sb-value mono">${totalScore}/${totalQ}</div>
+    </div>
+  </div>`;
+}
+
+function renderHome(){
+  const s = getSeasonInfo();
+  if(s.expired){
+    return renderLocked();
+  }
+  const cards = SUBJECTS.map(sub=>{
+    const sm = getSubjectSummary(sub.id);
+    const dots = LEVELS.map(lv=>{
+      const lp = getLevelProgress(sub.id, lv.id);
+      return `<span class="dot ${lp.done ? 'filled':''}"></span>`;
+    }).join('');
+    return `
+    <button class="subject-card" data-action="go-subject" data-subject="${sub.id}">
+      <span class="subject-icon">${sub.icon}</span>
+      <div class="subject-name">${sub.name}</div>
+      <div class="subject-tag">${sub.tag}</div>
+      <div class="dot-row">${dots}</div>
+      <div class="subject-progress-text">${sm.scoreSum}/${sm.totalSum} benar &middot; ${sm.done}/4 level tuntas</div>
+    </button>`;
+  }).join('');
+
+  return `
+  <div class="hero">
+    <div class="hero-badges">\u26BD \uD83C\uDFC0</div>
+    <h1 class="display">PROJECT MOMMY</h1>
+    <p>Arena Latihan Soal Kelas 11 MAN Yogyakarta &middot; 30 Hari Musim Kompetisi</p>
+  </div>
+  ${renderScoreboard()}
+  <div class="section-title">Pilih Mata Pelajaran</div>
+  <div class="subject-grid">${cards}</div>
+  <div class="footer-note">
+    Skor dan progres tersimpan otomatis di perangkat ini, tidak dibagikan ke siapa pun.
+    &middot; <button data-action="ask-reset">Reset semua progres</button>
+  </div>`;
+}
+
+function renderLocked(){
+  return `
+  <div class="hero">
+    <div class="hero-badges">\u26BD \uD83C\uDFC0</div>
+    <h1 class="display">PROJECT MOMMY</h1>
+  </div>
+  <div class="lock-wrap">
+    <div class="lock-icon">\uD83C\uDFC1</div>
+    <h2 class="display" style="font-size:30px;margin:0 0 8px;">Musim Telah Berakhir</h2>
+    <p style="color:var(--text-dim);font-size:14px;max-width:420px;margin:0 auto 22px;">
+      Masa akses 30 hari untuk musim ini sudah selesai. Skor terakhirmu tetap tersimpan.
+      Mulai musim baru untuk berlatih lagi dari awal.
+    </p>
+    <button class="btn btn-primary" data-action="ask-reset">Mulai Musim Baru</button>
+  </div>`;
+}
+
+function renderSubject(){
+  const sub = SUBJECTS.find(s=>s.id===state.currentSubject);
+  const cards = LEVELS.map(lv=>{
+    const lp = getLevelProgress(sub.id, lv.id);
+    const pct = lp.total ? Math.round((lp.answered/lp.total)*100) : 0;
+    return `
+    <button class="level-card" style="--lvl-color:${lv.color}" data-action="go-level" data-level="${lv.id}">
+      <div class="level-top">
+        <span class="level-league">${lv.league}</span>
+        <span class="level-badge">${lv.badge}</span>
+      </div>
+      <div class="level-name">${lv.label}</div>
+      <div class="level-bar-track"><div class="level-bar-fill" style="width:${pct}%;background:${lv.color}"></div></div>
+      <div class="level-stats">
+        <span>${lp.done ? 'Tuntas' : (lp.answered>0 ? 'Berjalan' : 'Belum dimulai')}</span>
+        <span>${lp.score}/${lp.total} benar</span>
+      </div>
+    </button>`;
+  }).join('');
+
+  return `
+  <div class="topbar">
+    <button class="back-btn" data-action="go-home">&larr; Beranda</button>
+    <div class="topbar-title">
+      <h2 class="display">${sub.icon} ${sub.name}</h2>
+      <span>Pilih level kesulitan untuk memulai pertandingan soal</span>
+    </div>
+  </div>
+  <div class="level-grid">${cards}</div>`;
+}
+
+function startQuiz(subjectId, levelId){
+  state.screen = 'quiz';
+  state.quiz = { subjectId, levelId, qIndex:0, score:0, streak:0, maxStreak:0, selected:null, showFeedback:false };
+  render();
+}
+
+function selectOption(idx){
+  const quiz = state.quiz;
+  if(quiz.showFeedback) return;
+  quiz.selected = idx;
+  quiz.showFeedback = true;
+  const question = QUESTIONS[quiz.subjectId][quiz.levelId][quiz.qIndex];
+  if(idx === question.answer){
+    quiz.score++;
+    quiz.streak++;
+    quiz.maxStreak = Math.max(quiz.maxStreak, quiz.streak);
+  }else{
+    quiz.streak = 0;
+  }
+  render();
+}
+
+function nextQuestion(){
+  const quiz = state.quiz;
+  const total = QUESTIONS[quiz.subjectId][quiz.levelId].length;
+  if(quiz.qIndex + 1 < total){
+    quiz.qIndex++;
+    quiz.selected = null;
+    quiz.showFeedback = false;
+    render();
+  }else{
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  const quiz = state.quiz;
+  const total = QUESTIONS[quiz.subjectId][quiz.levelId].length;
+  if(!progress[quiz.subjectId]) progress[quiz.subjectId] = {};
+  progress[quiz.subjectId][quiz.levelId] = { answered: total, score: quiz.score, done: true, maxStreak: quiz.maxStreak };
+  saveProgress();
+  state.screen = 'result';
+  render();
+}
+
+function renderQuiz(){
+  const quiz = state.quiz;
+  const sub = SUBJECTS.find(s=>s.id===quiz.subjectId);
+  const lv = LEVELS.find(l=>l.id===quiz.levelId);
+  const list = QUESTIONS[quiz.subjectId][quiz.levelId];
+  const question = list[quiz.qIndex];
+  const pct = Math.round(((quiz.qIndex + (quiz.showFeedback?1:0)) / list.length) * 100);
+  const letters = ['A','B','C','D'];
+
+  const opts = question.options.map((opt, idx)=>{
+    let cls = '';
+    if(quiz.showFeedback){
+      if(idx === question.answer) cls = 'correct';
+      else if(idx === quiz.selected) cls = 'wrong';
+      else cls = 'locked';
+    }
+    return `
+    <button class="opt-btn ${cls}" data-action="select-option" data-idx="${idx}">
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${escapeHtml(opt)}</span>
+    </button>`;
+  }).join('');
+
+  let feedback = '';
+  if(quiz.showFeedback){
+    const isCorrect = quiz.selected === question.answer;
+    feedback = `
+    <div class="feedback-box ${isCorrect?'correct':'wrong'}">
+      <span class="feedback-title ${isCorrect?'correct':'wrong'}">${isCorrect ? '\u2705 Gol! Jawaban benar' : '\u274C Meleset, coba lagi lain kali'}</span>
+      ${escapeHtml(question.explain)}
+    </div>
+    <div style="margin-top:14px;text-align:right;">
+      <button class="btn btn-primary" data-action="next-question">${quiz.qIndex+1 < list.length ? 'Lanjut \u26A1' : 'Lihat Hasil \uD83C\uDFC6'}</button>
+    </div>`;
+  }
+
+  const isCode = question.q.indexOf('\n') !== -1;
+
+  return `
+  <div class="topbar">
+    <button class="back-btn" data-action="go-subject-back" data-subject="${sub.id}">&larr; ${sub.name}</button>
+  </div>
+  <div class="quiz-header">
+    <div class="quiz-header-top">
+      <span class="quiz-tag">${lv.league} &middot; ${lv.label}</span>
+      <div class="quiz-live">
+        ${quiz.streak >= 2 ? `<span class="quiz-streak">\uD83D\uDD25 Streak x${quiz.streak}</span>` : ''}
+        <span class="quiz-score mono">Skor ${quiz.score}/${list.length}</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="q-badge">Soal ${quiz.qIndex+1} / ${list.length}</div>
+  <div class="q-card">
+    <p class="q-text ${isCode?'code':''}">${escapeHtml(question.q)}</p>
+    <div class="opt-list">${opts}</div>
+    ${feedback}
+  </div>`;
+}
+
+function renderResult(){
+  const quiz = state.quiz;
+  const sub = SUBJECTS.find(s=>s.id===quiz.subjectId);
+  const lv = LEVELS.find(l=>l.id===quiz.levelId);
+  const total = QUESTIONS[quiz.subjectId][quiz.levelId].length;
+  const pct = Math.round((quiz.score/total)*100);
+  let medal = '\uD83E\uDD49', msg = 'Terus berlatih, kamu pasti bisa lebih baik lagi!';
+  if(pct === 100){ medal = '\uD83D\uDC8E'; msg = 'Sempurna! Performa level olimpiade sungguhan.'; }
+  else if(pct >= 50){ medal = '\uD83E\uDD47'; msg = 'Bagus! Sedikit lagi menuju performa sempurna.'; }
+
+  return `
+  <div class="result-wrap">
+    <div class="result-medal">${medal}</div>
+    <div class="result-score mono">${quiz.score}/${total}</div>
+    <div class="result-sub">${sub.icon} ${sub.name} &middot; ${lv.league}${quiz.maxStreak>=2 ? ' &middot; Streak terbaik x'+quiz.maxStreak : ''}</div>
+    <div class="result-msg">${msg}</div>
+    <div class="result-actions">
+      <button class="btn btn-primary" data-action="retry-level">Ulangi Level</button>
+      <button class="btn" data-action="go-subject-back" data-subject="${sub.id}">Level Lain</button>
+      <button class="btn btn-ghost" data-action="go-home">Ke Beranda</button>
+    </div>
+  </div>`;
+}
+
+let resetArmed = false;
+function render(){
+  const app = document.getElementById('app');
+  let html = '';
+  if(state.screen === 'home') html = renderHome();
+  else if(state.screen === 'subject') html = renderSubject();
+  else if(state.screen === 'quiz') html = renderQuiz();
+  else if(state.screen === 'result') html = renderResult();
+  app.innerHTML = html;
+}
+
+document.getElementById('app').addEventListener('click', (e)=>{
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const action = el.dataset.action;
+
+  if(action === 'go-subject'){
+    state.currentSubject = el.dataset.subject;
+    state.screen = 'subject';
+    render();
+  }else if(action === 'go-subject-back'){
+    state.currentSubject = el.dataset.subject;
+    state.screen = 'subject';
+    render();
+  }else if(action === 'go-home'){
+    state.currentSubject = null;
+    state.screen = 'home';
+    render();
+  }else if(action === 'go-level'){
+    startQuiz(state.currentSubject, el.dataset.level);
+  }else if(action === 'select-option'){
+    selectOption(parseInt(el.dataset.idx, 10));
+  }else if(action === 'next-question'){
+    nextQuestion();
+  }else if(action === 'retry-level'){
+    startQuiz(state.quiz.subjectId, state.quiz.levelId);
+  }else if(action === 'ask-reset'){
+    if(resetArmed){
+      resetArmed = false;
+      resetAll();
+    }else{
+      resetArmed = true;
+      el.textContent = 'Yakin? Klik sekali lagi untuk reset';
+      setTimeout(()=>{ resetArmed = false; }, 4000);
+    }
+  }
+});
+
+(async function init(){
+  await loadStartDate();
+  await loadProgress();
+  render();
+})();
+</script>
+</body>
+</html>
